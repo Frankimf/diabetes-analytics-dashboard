@@ -411,7 +411,8 @@ with st.expander("📋 View Raw Data Table", expanded=False):
             return "background-color: #dcfce7; color: #166534"
         return ""
 
-    styled = display_df.style.applymap(highlight_zone, subset=["Zone"])
+    # ── FIX: .applymap() was renamed to .map() in Pandas 2.1+ ──
+    styled = display_df.style.map(highlight_zone, subset=["Zone"])
     st.dataframe(styled, use_container_width=True, height=300)
 
     csv_data = display_df.to_csv(index=False).encode("utf-8")
